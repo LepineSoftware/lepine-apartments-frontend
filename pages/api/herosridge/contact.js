@@ -10,6 +10,62 @@ export const config = {
 
 const ALLOWED_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
+const EMAIL_PATTERN = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/;
+
+const AUTO_REPLY_SUBJECT = "Your Hero's Ridge Nomination Has Been Received";
+
+const AUTO_REPLY_PARAGRAPHS = [
+    "Thank you very much for submitting a nomination for the Hero’s Ridge 2026–2027 season. We have received your application.",
+    "Due to tremendous interest in the program, all home games for this season have been assigned. Your submission will be kept on file and carried forward for consideration in the 2027–2028 season.",
+    "Thank you again for your interest in Hero’s Ridge and for taking the time to submit a nomination.",
+];
+
+const AUTO_REPLY_SIGNOFF = ["Kind regards,", "The Lépine Team"];
+
+const AUTO_REPLY_TEXT = [...AUTO_REPLY_PARAGRAPHS, AUTO_REPLY_SIGNOFF.join("\n\n")].join("\n\n");
+
+const AUTO_REPLY_HTML = `
+    <div style="font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.5; color: #222;">
+        ${AUTO_REPLY_PARAGRAPHS.map((p) => `<p>${p}</p>`).join("\n        ")}
+        <p>${AUTO_REPLY_SIGNOFF[0]}</p>
+        <p>${AUTO_REPLY_SIGNOFF[1]}</p>
+    </div>
+`;
+
+// Unique, valid addresses from the sponsor and veteran fields (both optional).
+const getAutoReplyRecipients = (...emails) => {
+    const seen = new Set();
+    return emails
+        .map((email) => (typeof email === "string" ? email.trim() : ""))
+        .filter((email) => {
+            const key = email.toLowerCase();
+            if (!EMAIL_PATTERN.test(email) || seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        });
+};
+
+const sendAutoReplies = async (transporter, recipients) => {
+    const results = await Promise.allSettled(
+        recipients.map((to) =>
+            transporter.sendMail({
+                from: '"Hero\'s Ridge" <nodemailer@lepinecorp.com>',
+                replyTo: 'events@lepineapartments.com',
+                to,
+                subject: AUTO_REPLY_SUBJECT,
+                text: AUTO_REPLY_TEXT,
+                html: AUTO_REPLY_HTML,
+            })
+        )
+    );
+
+    results.forEach((result, i) => {
+        if (result.status === "rejected") {
+            console.error(`Hero's Ridge auto-reply error (recipient ${i + 1}):`, result.reason);
+        }
+    });
+};
+
 export default async function handler(req, res) {
     if (req.method === "POST") {
         const vetName = req.body.vetName;
@@ -95,6 +151,10 @@ export default async function handler(req, res) {
             }
 
             await transporter.sendMail(message);
+
+            // Confirmation to the nominator and nominee. Failures are logged only:
+            // the nomination already reached the team, so the submit still succeeds.
+            await sendAutoReplies(transporter, getAutoReplyRecipients(sponsorEmail, vetEmail));
 
             return res.status(200).json({ message: 'Thank you! Your submission has been received.' });
         } catch (error) {
