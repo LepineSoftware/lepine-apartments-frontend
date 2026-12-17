@@ -10,6 +10,7 @@ import fetchPropertyPosts from "../../utils/fetchPropertyPosts";
 import Head from "next/head";
 import { baseUrl } from "../../utils/baseUrl";
 import Container from "../../components/Container.component";
+import SectionAnchor from "../../components/SectionAnchor.component";
 import NavSecondary from "../../sections/NavSecondary.component";
 import PropertyGallery from "../../sections/PropertyGallery.component";
 import FAQ from "../../components/v3/FAQ/FAQ.component";
@@ -287,6 +288,7 @@ const Property = ({
           />
         )}
         {modelSuites && <ModelSuitesV3 items={modelSuites} />}
+        {JohannesCourtListings.length > 0 && <SectionAnchor id="floor-plans" />}
         {JohannesCourtListings.length > 0 && (
           <FeaturedListings
             setContactPopupIsActive={setContactPopupIsActive}
@@ -309,6 +311,7 @@ const Property = ({
             features={suiteFinishFeatures}
           />
         )}
+        {features && <SectionAnchor id="amenities" />}
         {features && (
           <PropertyFeaturesV3
             features={features}
@@ -316,6 +319,7 @@ const Property = ({
             amenities={features.amenities}
           />
         )}
+        {gallery.length > 0 && <SectionAnchor id="gallery" />}
         {gallery.length > 0 && (
           <PropertyGallery
             id="propertyGallery"
@@ -387,6 +391,7 @@ const Property = ({
                 />
             } */}
 
+        {contact && <SectionAnchor id="book-a-tour" />}
         {contact && (
           <div
             className="bigimage"
