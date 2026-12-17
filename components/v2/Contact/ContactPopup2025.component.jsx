@@ -3,6 +3,8 @@ import ContactUnsubscribe from "./ContactUnsubscribe.component";
 import HubspotForm from "react-hubspot-form";
 import Script from "next/script";
 import { redirectToThankYou } from "../../../utils/redirectToThankYou";
+import { useContext } from "react";
+import { InContactFormPopup } from "../../v3/ContactFormPopup/ContactFormPopup.component";
 
 const ContactPopup2025 = ({
   htmlFormId,
@@ -20,6 +22,9 @@ const ContactPopup2025 = ({
   phone,
   setContactPopupIsActive,
 }) => {
+  // Only the on-page form owns #contact; popup copies must not shadow it.
+  const inPopup = useContext(InContactFormPopup);
+
   const renderForm = () => {
     return (
       <>
@@ -56,7 +61,7 @@ const ContactPopup2025 = ({
   return (
     <>
       <section
-        id="contact"
+        id={inPopup ? undefined : "contact"}
         className="contactV2 sp"
         style={{
           minHeight: "100vh",

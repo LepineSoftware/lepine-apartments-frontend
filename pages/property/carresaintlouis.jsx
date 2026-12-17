@@ -9,6 +9,7 @@ import fetchPropertyPosts from "../../utils/fetchPropertyPosts";
 import Head from "next/head";
 import { baseUrl } from "../../utils/baseUrl";
 import Container from "../../components/Container.component";
+import SectionAnchor from "../../components/SectionAnchor.component";
 import Footer from "../../sections/Footer.component";
 import PageTop from "../../components/PageTop.component";
 
@@ -92,7 +93,6 @@ const Property = ({ property, city, contactInfo, posts, instagramPosts }) => {
 
   const Bienvenue = () => (
     <div className="bienvenue" id="bienvenue" data-page="carresaintlouis">
-      1
       <div className="bienvenue__wrapper sp" data-page="carresaintlouis">
         <div className="contentWrapper bienvenue__content" data-wrapper="xl">
           <h2 className="themeHeader" data-aos="fade-right" data-aos-delay="50">
@@ -187,14 +187,17 @@ const Property = ({ property, city, contactInfo, posts, instagramPosts }) => {
 
         <Bienvenue />
 
+        <SectionAnchor id="floor-plans" />
         <FeaturedFloorplans
           items={floorplans}
           contactPopupIsActive={contactPopupIsActive}
           setContactPopupIsActive={setContactPopupIsActive}
         />
 
+        <SectionAnchor id="amenities" />
         <KeyFeaturesSwiper items={keyFeatures} />
 
+        <SectionAnchor id="book-a-tour" />
         <div className="bigimage" id="contactform" data-page="carresaintlouis">
           <div className="bigimage__content">
             <ContactPopup2025

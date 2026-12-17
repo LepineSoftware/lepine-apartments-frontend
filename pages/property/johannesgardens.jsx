@@ -10,6 +10,7 @@ import fetchPropertyPosts from "../../utils/fetchPropertyPosts";
 import Head from "next/head";
 import { baseUrl } from "../../utils/baseUrl";
 import Container from "../../components/Container.component";
+import SectionAnchor from "../../components/SectionAnchor.component";
 import Footer from "../../sections/Footer.component";
 import PageTop from "../../components/PageTop.component";
 
@@ -464,6 +465,7 @@ const Property = ({ property, city, contactInfo, posts, instagramPosts }) => {
         {/* <ImageParallaxBar image="https://lepine-storage.nyc3.digitaloceanspaces.com/96e1ee3a122b1866878c43a357c923ab.jpg" /> */}
         <ImageParallaxBar image="https://lepine-storage.nyc3.digitaloceanspaces.com/DSC01834%20(2).jpg" />
 
+        <SectionAnchor id="floor-plans" />
         <FeaturedFloorplans
           items={floorplans}
           contactPopupIsActive={contactPopupIsActive}
@@ -475,6 +477,7 @@ const Property = ({ property, city, contactInfo, posts, instagramPosts }) => {
         <SuiteFeatures />
 
         <section style={{ margin: "50px 0" }}>
+          {interiorGallery.length > 0 && <SectionAnchor id="gallery" />}
           {interiorGallery.length > 0 && (
             <PropertyGallery
               id="interiorGallery"
@@ -484,12 +487,14 @@ const Property = ({ property, city, contactInfo, posts, instagramPosts }) => {
           )}
         </section>
 
+        <SectionAnchor id="amenities" />
         <KeyFeaturesSwiper items={keyFeatures} />
 
         {posts.length > 0 && (
           <Newsroom header="Latest News" posts={posts} newsroom />
         )}
 
+        <SectionAnchor id="book-a-tour" />
         <div className="bigimage" id="contactform" data-page="johannesgardens">
           <div className="bigimage__content">
             <ContactPopup2025
